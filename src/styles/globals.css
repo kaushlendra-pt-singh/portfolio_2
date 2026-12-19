@@ -1,0 +1,229 @@
+@import 'tailwindcss';
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Theme tokens — change colours of the UI (not the scene) here.
+   The scene's colours live in src/scene/palettes.js.
+   ─────────────────────────────────────────────────────────────────────────── */
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --ink: #2b2119;
+  --ink-soft: #5c4a3b;
+  --ink-faint: #8a735f;
+  --panel: rgba(255, 247, 235, 0.74);
+  --panel-strong: rgba(255, 250, 243, 0.92);
+  --line: rgba(110, 70, 35, 0.18);
+  --chip: rgba(255, 255, 255, 0.55);
+  --accent: #b3402a;
+  --accent-2: #c3841a;
+  --accent-ink: #fff8ef;
+  --shadow: 0 24px 60px -28px rgba(90, 50, 20, 0.45);
+  --hero-shadow: 0 1px 18px rgba(255, 240, 215, 0.75);
+  --halo: rgba(253, 238, 216, 0.82);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #f3ebdf;
+  --ink-soft: #c3b9cb;
+  --ink-faint: #8f86a0;
+  --panel: rgba(14, 13, 28, 0.62);
+  --panel-strong: rgba(18, 16, 34, 0.88);
+  --line: rgba(255, 255, 255, 0.1);
+  --chip: rgba(255, 255, 255, 0.06);
+  --accent: #e8794b;
+  --accent-2: #f0b45a;
+  --accent-ink: #1a1020;
+  --shadow: 0 24px 70px -28px rgba(0, 0, 0, 0.75);
+  --hero-shadow: 0 2px 22px rgba(5, 6, 20, 0.85);
+  --halo: rgba(10, 12, 30, 0.55);
+}
+
+/* Map tokens to Tailwind utilities: text-ink, bg-panel, border-line, … */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-panel: var(--panel);
+  --color-panel-strong: var(--panel-strong);
+  --color-line: var(--line);
+  --color-chip: var(--chip);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-ink: var(--accent-ink);
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* ───────────────────────────── base ───────────────────────────── */
+html {
+  background: #1b1a24;
+}
+body {
+  @apply font-sans text-ink antialiased;
+  overflow-x: hidden;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ───────────────────────────── scene ───────────────────────────── */
+.scene,
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+.scene {
+  z-index: 0;
+  overflow: hidden;
+}
+.particles {
+  z-index: 1;
+}
+.place,
+.place-inner {
+  position: absolute;
+  inset: 0;
+}
+.place svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.place path,
+.place circle,
+.place ellipse,
+.place rect {
+  transition: fill 0.9s ease;
+}
+.scene-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(30, 15, 10, 0.22) 100%);
+}
+:root[data-theme='dark'] .scene-vignette {
+  background: radial-gradient(ellipse at 50% 40%, transparent 45%, rgba(0, 0, 8, 0.55) 100%);
+}
+
+/* fire */
+.flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 1.6s ease-in-out infinite alternate;
+}
+.flame-b { animation-duration: 1.2s; animation-delay: -0.4s; }
+.flame-c { animation-duration: 0.9s; animation-delay: -0.2s; }
+.flame-d { animation-duration: 0.7s; }
+.fire-glow {
+  animation: glow 2.4s ease-in-out infinite alternate;
+}
+@keyframes flicker {
+  0% { transform: scale(1, 1) skewX(0deg); }
+  30% { transform: scale(1.04, 0.94) skewX(-3deg); }
+  60% { transform: scale(0.97, 1.06) skewX(2deg); }
+  100% { transform: scale(1.02, 0.97) skewX(-1deg); }
+}
+@keyframes glow {
+  from { opacity: 0.85; }
+  to { opacity: 1; }
+}
+
+/* sky */
+.twinkle {
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+@keyframes twinkle {
+  50% { opacity: 0.15; }
+}
+.shooting-star {
+  stroke-dasharray: 130;
+  stroke-dashoffset: 130;
+  opacity: 0;
+  animation: shoot 11s ease-in 4s infinite;
+}
+@keyframes shoot {
+  0% { stroke-dashoffset: 130; opacity: 0; transform: translate(0, 0); }
+  2% { opacity: 1; }
+  6% { stroke-dashoffset: -130; opacity: 0; transform: translate(260px, 110px); }
+  100% { stroke-dashoffset: -130; opacity: 0; }
+}
+.smoke {
+  animation: smoke 7s ease-in-out infinite;
+}
+@keyframes smoke {
+  0%, 100% { transform: translate(0, 0); opacity: 1; }
+  50% { transform: translate(14px, -14px); opacity: 0.6; }
+}
+
+@keyframes scrollcue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+
+/* ───────────────────────────── UI pieces ───────────────────────────── */
+@utility glass {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px) saturate(1.25);
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+}
+.hero-halo {
+  background: radial-gradient(ellipse 70% 55% at 32% 66%, var(--halo) 0%, transparent 72%);
+}
+@utility hero-text {
+  text-shadow: var(--hero-shadow);
+}
+@utility kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.65rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+@utility btn-primary {
+  @apply btn bg-accent text-accent-ink hover:brightness-110;
+  box-shadow: 0 10px 30px -12px var(--accent);
+}
+@utility btn-ghost {
+  @apply btn glass text-ink hover:border-accent;
+}
+@utility btn-disabled {
+  @apply btn border border-dashed border-line text-ink-faint cursor-default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,102 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// problemSolving.js — DSA stats, certificates and hackathons.
+// Numbers are a snapshot (Dec 2026) taken from your public profiles; update
+// them here whenever you like.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export const totals = {
+  solved: 588,
+  activeDays: 153,
+  contests: 12,
+  maxStreak: 16,
+  source: { name: 'Codolio', href: 'https://codolio.com/profile/kaushlendra2580' },
+};
+
+export const platforms = [
+  {
+    name: 'LeetCode',
+    icon: 'leetcode',
+    href: 'https://leetcode.com/u/kaushlendra2580/',
+    solved: 262,
+    detail: 'Contest rating 1,400',
+    // Difficulty split, drawn as a bar
+    split: [
+      { label: 'Easy', value: 119 },
+      { label: 'Medium', value: 132 },
+      { label: 'Hard', value: 11 },
+    ],
+  },
+  {
+    name: 'GeeksforGeeks',
+    icon: 'geeksforgeeks',
+    href: 'https://www.geeksforgeeks.org/profile/kaushlendra2580',
+    solved: 133,
+    detail: 'Coding score 434',
+    split: [
+      { label: 'Basic', value: 23 },
+      { label: 'Easy', value: 33 },
+      { label: 'Medium', value: 69 },
+      { label: 'Hard', value: 8 },
+    ],
+  },
+  {
+    name: 'CodeChef',
+    icon: 'codechef',
+    href: 'https://codolio.com/profile/kaushlendra2580',
+    solved: 221,
+    detail: 'Rating 1135 · 8 contests',
+    split: null,
+  },
+];
+
+// Most-practised topics (count of problems)
+export const topics = [
+  { name: 'Arrays', count: 148 },
+  { name: 'Trees', count: 60 },
+  { name: 'Strings', count: 56 },
+  { name: 'Algorithms', count: 52 },
+  { name: 'HashMap & Set', count: 50 },
+  { name: 'Two Pointers', count: 44 },
+  { name: 'Sorting', count: 43 },
+  { name: 'Binary Search', count: 34 },
+];
+
+// href: null → shown without a link (add one later)
+export const certificates = [
+  {
+    title: 'Generative AI Foundations',
+    issuer: 'AWS Academy',
+    date: 'Oct 2026',
+    href: 'https://www.credly.com/badges/4a4005b8-dcfe-403d-a792-e50f093a32da',
+  },
+  {
+    title: 'Exploratory Data Analysis',
+    issuer: 'NASSCOM FutureSkills Prime',
+    date: '',
+    href: '/docs/EDA_Certificate_NASSCOM.pdf',
+  },
+  {
+    title: 'C++ STL',
+    issuer: 'CodeChef',
+    date: '',
+    href: null,
+  },
+];
+
+export const achievements = [
+  {
+    title: '3rd place, ABESEC Cloud Hackathon',
+    year: '2026',
+    text: 'Lead engineer on a cloud-native platform with LLM pipelines.',
+  },
+  {
+    title: 'Advanced rounds, ABESEC Battle of Brains',
+    year: '2024',
+    text: 'Qualified for the advanced technical rounds of the algorithmic contest.',
+  },
+  {
+    title: '100 Days Badge, LeetCode',
+    year: '2026',
+    text: 'A hundred days of solving in a single year.',
+  },
+];

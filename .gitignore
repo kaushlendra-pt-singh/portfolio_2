@@ -1,0 +1,15 @@
+# dependencies & builds
+node_modules
+dist
+.vercel
+
+# secrets — NEVER commit these
+.env
+.env.*
+!.env.example
+
+# logs / editor
+*.log
+.DS_Store
+.vscode/*
+.idea
