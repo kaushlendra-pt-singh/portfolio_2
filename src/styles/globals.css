@@ -57,12 +57,20 @@
 }
 
 /* ───────────────────────────── base ───────────────────────────── */
+/* Safety net, disabled for now: uncomment the `overflow-x` lines below to stop
+   the page ever scrolling sideways. Phone browsers otherwise show a sideways
+   scrollbar when something is wider than the screen. `clip` (unlike `hidden`)
+   doesn't create a scroll box, so smooth scrolling keeps working. Downside:
+   anything too wide is silently cut off instead of showing a scrollbar. */
 html {
   background: #1b1a24;
+  /* overflow-x: hidden; */
+  /* overflow-x: clip; */
 }
 body {
   @apply font-sans text-ink antialiased;
   overflow-x: hidden;
+  /* overflow-x: clip; */
 }
 html.lenis,
 html.lenis body {

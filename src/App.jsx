@@ -1,6 +1,6 @@
 // App — puts the layered scene behind the page and stacks the sections.
 // Section order here must match the place order in src/scene/Scene.jsx.
-import { Analytics } from "@vercel/analytics/next";
+import { Analytics } from "@vercel/analytics/react";
 import Scene from './scene/Scene.jsx';
 import Particles from './scene/Particles.jsx';
 import Navbar from './components/Navbar.jsx';

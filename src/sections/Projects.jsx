@@ -86,7 +86,7 @@ export default function Projects() {
           title="Things I've built"
           intro="Three projects I'm proudest of: one in machine learning, one in distributed backends, one full-stack product."
         />
-        <div className="grid max-w-3xl gap-8">
+        <div className="grid max-w-3xl grid-cols-1 gap-8">
           {projects.map((p, i) => (
             <ProjectCard key={p.id} p={p} index={i} />
           ))}

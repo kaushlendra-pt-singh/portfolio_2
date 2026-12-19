@@ -13,7 +13,7 @@ export default function About() {
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading index="01" kicker="About" title="A little about me" intro={aboutIntro} />
 
-        <div className="grid max-w-3xl gap-5 md:grid-cols-2">
+        <div className="grid max-w-3xl grid-cols-1 gap-5 md:grid-cols-2">
           {aboutChapters.map((c) => (
             <Reveal key={c.title} as="article" className="glass rounded-3xl p-6">
               <p className="font-mono text-xs text-accent">{c.kicker}</p>

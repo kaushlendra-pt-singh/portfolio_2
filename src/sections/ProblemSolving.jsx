@@ -64,7 +64,7 @@ export default function ProblemSolving() {
         </Reveal>
 
         {/* platforms */}
-        <Reveal stagger={0.1} className="mt-5 grid gap-5 md:grid-cols-3">
+        <Reveal stagger={0.1} className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
           {platforms.map((pl) => (
             <a key={pl.name} href={pl.href} target="_blank" rel="noopener noreferrer" className="glass group block rounded-3xl p-6 transition-colors hover:border-accent">
               <div className="flex items-center justify-between">
@@ -83,13 +83,13 @@ export default function ProblemSolving() {
           ))}
         </Reveal>
 
-        <div className="mt-5 grid gap-5 lg:grid-cols-2">
+        <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
           {/* topics */}
           <Reveal as="article" className="glass rounded-3xl p-6">
             <h3 className="kicker !text-ink-soft">Most practised topics</h3>
             <ul className="mt-5 space-y-3">
               {topics.map((t) => (
-                <li key={t.name} className="grid grid-cols-[8.5rem_1fr_2.5rem] items-center gap-3 text-sm">
+                <li key={t.name} className="grid grid-cols-[minmax(0,8.5rem)_minmax(0,1fr)_auto] items-center gap-3 text-sm">
                   <span className="text-ink-soft">{t.name}</span>
                   <span className="h-1.5 overflow-hidden rounded-full bg-chip">
                     <span className="block h-full rounded-full bg-accent" style={{ width: `${(t.count / maxTopic) * 100}%` }} />

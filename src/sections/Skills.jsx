@@ -16,7 +16,7 @@ export default function Skills() {
           align="center"
         />
 
-        <Reveal stagger={0.08} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <Reveal stagger={0.08} className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((g) => (
             <article key={g.title} className="glass rounded-3xl p-6">
               <h3 className="kicker !text-ink-soft">{g.title}</h3>

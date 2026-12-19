@@ -47,13 +47,13 @@ export default function Contact() {
           intro="Have a role, a project or just a question? The lamp is on. Leave a message and I'll get back to you."
         />
 
-        <div className="grid max-w-4xl gap-6 md:grid-cols-[0.8fr_1.2fr]">
+        <div className="grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
           <Reveal className="flex flex-col gap-4">
             <a href={`mailto:${profile.email}`} className="glass group flex items-center gap-3 rounded-3xl p-5 transition hover:border-accent">
               <Mail size={18} className="text-accent" />
               <span className="min-w-0">
                 <span className="block text-xs text-ink-faint">Email me directly</span>
-                <span className="block truncate text-sm text-ink">{profile.email}</span>
+                <span className="block text-sm break-all text-ink">{profile.email}</span>
               </span>
             </a>
             <div className="glass rounded-3xl p-5">
@@ -73,7 +73,7 @@ export default function Contact() {
           </Reveal>
 
           <Reveal as="form" onSubmit={onSubmit} className="glass flex flex-col gap-4 rounded-[2rem] p-6 md:p-7">
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <label className="block">
                 <span className="mb-1.5 block text-xs text-ink-faint">Name</span>
                 <input name="name" required maxLength={100} autoComplete="name" placeholder="Your name" className={field} />
