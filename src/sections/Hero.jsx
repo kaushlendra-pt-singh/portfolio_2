@@ -86,6 +86,8 @@ export default function Hero() {
         </div>
       </div>
 
+      {/* Scroll cue — disabled for now. Uncomment to bring it back
+          (its animation, `scrollcue`, is still defined in globals.css).
       <button
         type="button"
         onClick={() => scrollToId('about')}
@@ -97,6 +99,7 @@ export default function Hero() {
           <span className="block h-1/2 w-px animate-[scrollcue_1.8s_ease-in-out_infinite] bg-ink-soft" />
         </span>
       </button>
+      */}
     </section>
   );
 }
