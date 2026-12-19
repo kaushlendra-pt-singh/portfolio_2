@@ -1,5 +1,6 @@
 // App — puts the layered scene behind the page and stacks the sections.
 // Section order here must match the place order in src/scene/Scene.jsx.
+import { Analytics } from "@vercel/analytics/next";
 import Scene from './scene/Scene.jsx';
 import Particles from './scene/Particles.jsx';
 import Navbar from './components/Navbar.jsx';
@@ -24,6 +25,7 @@ export default function App() {
 
   return (
     <>
+      <Analytics />
       <Scene theme={theme} sectionIds={SECTION_IDS} reducedMotion={reducedMotion} />
       <Particles section={active} theme={theme} disabled={reducedMotion} />
       <Navbar active={active} preference={preference} onCycleTheme={cycle} />
