@@ -1,14 +1,15 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // problemSolving.js — DSA stats, certificates and hackathons.
-// Numbers are a snapshot (Dec 2026) taken from your public profiles; update
-// them here whenever you like.
+// Numbers are a snapshot (Dec 2026) taken from your public profiles.
+// Displayed values use a "+" and are rounded DOWN so they always stay true;
+// the exact count is in the comment next to each one.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const totals = {
-  solved: 588,
-  activeDays: 153,
-  contests: 12,
-  maxStreak: 16,
+  solved: '600+', // 616
+  activeDays: '160+', // 160
+  contests: '10+', // 13
+  maxStreak: '16', // days
   source: { name: 'Codolio', href: 'https://codolio.com/profile/kaushlendra2580' },
 };
 
@@ -17,7 +18,7 @@ export const platforms = [
     name: 'LeetCode',
     icon: 'leetcode',
     href: 'https://leetcode.com/u/kaushlendra2580/',
-    solved: 262,
+    solved: '250+', // 262
     detail: 'Contest rating 1,400',
     // Difficulty split, drawn as a bar
     split: [
@@ -30,7 +31,7 @@ export const platforms = [
     name: 'GeeksforGeeks',
     icon: 'geeksforgeeks',
     href: 'https://www.geeksforgeeks.org/profile/kaushlendra2580',
-    solved: 133,
+    solved: '130+', // 133
     detail: 'Coding score 434',
     split: [
       { label: 'Basic', value: 23 },
@@ -43,7 +44,7 @@ export const platforms = [
     name: 'CodeChef',
     icon: 'codechef',
     href: 'https://codolio.com/profile/kaushlendra2580',
-    solved: 221,
+    solved: '220+', // 221
     detail: 'Rating 1135 · 8 contests',
     split: null,
   },
@@ -51,13 +52,13 @@ export const platforms = [
 
 // Most-practised topics (count of problems)
 export const topics = [
-  { name: 'Arrays', count: 148 },
+  { name: 'Arrays', count: 157 },
+  { name: 'Strings', count: 63 },
   { name: 'Trees', count: 60 },
-  { name: 'Strings', count: 56 },
-  { name: 'Algorithms', count: 52 },
-  { name: 'HashMap & Set', count: 50 },
-  { name: 'Two Pointers', count: 44 },
-  { name: 'Sorting', count: 43 },
+  { name: 'HashMap & Set', count: 55 },
+  { name: 'Algorithms', count: 55 },
+  { name: 'Sorting', count: 49 },
+  { name: 'Two Pointers', count: 46 },
   { name: 'Binary Search', count: 34 },
 ];
 

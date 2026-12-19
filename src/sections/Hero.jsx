@@ -50,11 +50,7 @@ export default function Hero() {
       <div aria-hidden="true" className="hero-halo pointer-events-none absolute inset-y-0 left-0 w-[min(980px,100vw)]" />
       <div className="relative mx-auto w-full max-w-6xl px-6">
         <div className="max-w-2xl">
-          <p data-intro className="kicker hero-text">
-            {profile.location} · Open to opportunities
-          </p>
-
-          <h1 data-intro className="hero-text mt-5 font-display text-[clamp(2.5rem,5.4vw,4.4rem)] leading-[1.02] font-medium tracking-tight text-ink">
+          <h1 data-intro className="hero-text font-display text-[clamp(2.5rem,5.4vw,4.4rem)] leading-[1.02] font-medium tracking-tight text-ink">
             {profile.firstName}
             <br />
             <span className="text-ink-soft">{profile.lastName}</span>

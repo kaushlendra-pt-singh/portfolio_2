@@ -21,13 +21,13 @@ export const profile = {
   quickFacts: [
     { value: '2+ years', label: 'building' },
     { value: 'Web + AI/ML', label: 'engineer' },
-    { value: '588', label: 'problems solved' },
+    { value: '600+', label: 'problems solved' },
   ],
 
   email: 'kaushlendrapratapsingh631@gmail.com',
   resume: '/docs/Kaushlendra_Pratap_Singh_Resume.pdf',
 
-  // `icon` must match a key in src/components/SocialIcon.jsx
+  // `icon` must be a short name known to src/components/BrandIcon.jsx (ALIAS / EXTRA)
   socials: [
     { name: 'GitHub', icon: 'github', href: 'https://github.com/kaushlendra-pt-singh' },
     { name: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/kaushlendra-pt-singh/' },

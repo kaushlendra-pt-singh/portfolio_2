@@ -18,13 +18,24 @@ const ALIAS = {
   gmail: 'siGmail',
 };
 
+// Relative luminance of a hex colour (0 = black, 1 = white)
+function luminance(hex) {
+  const [r, g, b] = [0, 2, 4].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
 export default function BrandIcon({ name, size = 16, className = '', coloured = false }) {
   if (!name) return null;
   const path = EXTRA[name] ?? icons[ALIAS[name] ?? name]?.path;
   if (!path) return null;
   const hex = icons[ALIAS[name] ?? name]?.hex;
-  // very dark brand colours (black logos) would vanish in dark mode → use currentColor
-  const fill = coloured && hex && !['000000', '181717', '111111', 'FFFFFF'].includes(hex.toUpperCase()) ? `#${hex}` : 'currentColor';
+  // Logos that are nearly black (Express, Next.js, CodeChef…) or nearly white
+  // would vanish on one of the themes, so those use the text colour instead.
+  const readable = hex && luminance(hex) > 0.08 && luminance(hex) < 0.8;
+  const fill = coloured && readable ? `#${hex}` : 'currentColor';
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} className={className} aria-hidden="true">
       <path d={path} fill={fill} />
