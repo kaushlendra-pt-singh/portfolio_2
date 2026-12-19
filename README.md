@@ -35,6 +35,23 @@ locally, use the Vercel CLI: `npx vercel dev` (with a `.env`, see below).
 
 A brand logo for a new skill must also be added in `src/components/icons.js`.
 
+## Link preview, favicon & SEO
+
+- `index.html` holds the page title, description, Open Graph / X card tags and
+  structured data (schema.org `Person`). The site URL appears there and in
+  `public/robots.txt` and `public/sitemap.xml`: update all three if the domain changes.
+- `public/og-image.png` (the image shown when the link is shared) and the
+  favicon PNG/ICO files are **generated**. After changing your name/role, the
+  Valley scene or `public/favicon.svg`, regenerate them with:
+
+  ```bash
+  npm run assets
+  ```
+
+- After deploying, preview how the link looks with LinkedIn's
+  [Post Inspector](https://www.linkedin.com/post-inspector/) (it also clears
+  LinkedIn's cached preview).
+
 ## Folder structure
 
 ```
