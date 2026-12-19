@@ -80,7 +80,7 @@ export const certificates = [
     title: 'C++ STL',
     issuer: 'CodeChef',
     date: '',
-    href: null,
+    href: 'https://www.codechef.com/certificates/public/2ffbe90',
   },
 ];
 
