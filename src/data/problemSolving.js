@@ -43,7 +43,7 @@ export const platforms = [
   {
     name: 'CodeChef',
     icon: 'codechef',
-    href: 'https://codolio.com/profile/kaushlendra2580',
+    href: 'https://www.codechef.com/users/kaushlendra007',
     solved: '220+', // 221
     detail: 'Rating 1135 · 8 contests',
     split: null,

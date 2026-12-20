@@ -115,8 +115,8 @@ export default function Contact() {
         </div>
 
         <footer className="mt-28 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 text-xs text-ink-faint">
-          <p className="hero-text">© {new Date().getFullYear()} {profile.firstName} {profile.lastName}</p>
-          <p className="hero-text">Scenery drawn in code · SVG, GSAP & React</p>
+          <p className="hero-text light-plate">© {new Date().getFullYear()} {profile.firstName} {profile.lastName}</p>
+          <p className="hero-text light-plate">Scenery drawn in code · SVG, GSAP & React</p>
         </footer>
       </div>
     </section>

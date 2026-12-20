@@ -75,7 +75,7 @@ export default function Hero() {
 
           <dl data-intro className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
             {profile.quickFacts.map((f) => (
-              <div key={f.label} className="hero-text">
+              <div key={f.label} className="hero-text light-plate">
                 <dt className="sr-only">{f.label}</dt>
                 <dd className="font-display text-xl text-ink">
                   {f.value} <span className="font-sans text-sm text-ink-soft">{f.label}</span>

@@ -192,6 +192,23 @@ html.lenis body {
   backdrop-filter: blur(14px) saturate(1.25);
   -webkit-backdrop-filter: blur(14px) saturate(1.25);
 }
+/* Light mode only: a small frosted plate behind text that sits over the dark
+   foreground of the scene (hero facts, footer). Dark mode needs none.
+   The negative margin cancels the padding, so the plate grows outward around
+   the text while the text's position and the layout stay exactly the same. */
+:root[data-theme='light'] .light-plate {
+  --plate-y: 0.2rem; /* small: stacked facts on phones are only 12px apart */
+  --plate-x: 0.95rem;
+  padding: var(--plate-y) var(--plate-x);
+  margin: calc(var(--plate-y) * -1) calc(var(--plate-x) * -1);
+  background: rgba(255, 248, 238, 0.82);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 1px rgba(110, 70, 35, 0.12); /* border that takes no space */
+  border-radius: 9999px;
+  /* the plate already gives contrast, so the glow is reduced to a faint lift */
+  text-shadow: 0 1px 4px rgba(255, 240, 215, 0.45);
+}
 .heading-halo {
   background: radial-gradient(ellipse 80% 75% at 50% 55%, var(--halo) 0%, var(--halo) 35%, transparent 80%);
 }

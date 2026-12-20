@@ -23,7 +23,6 @@ export const skillGroups = [
       { name: 'LangChain', icon: 'siLangchain' },
       { name: 'LangGraph', icon: null },
       { name: 'scikit-learn', icon: 'siScikitlearn' },
-      { name: 'LightGBM', icon: null },
       { name: 'Streamlit', icon: 'siStreamlit' },
       { name: 'Groq · Gemini · Mistral', icon: null },
     ],

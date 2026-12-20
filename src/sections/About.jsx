@@ -32,11 +32,11 @@ export default function About() {
           ))}
         </div>
 
-        <Reveal className="mt-8 flex flex-wrap items-center gap-4">
+        <Reveal className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
           <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="btn-primary">
             Read my resume <ArrowUpRight size={15} />
           </a>
-          <span className="hero-text text-sm text-ink-soft">{profile.education}</span>
+          <span className="hero-text text-sm text-ink-soft light-plate">{profile.education}</span>
         </Reveal>
       </div>
     </section>
