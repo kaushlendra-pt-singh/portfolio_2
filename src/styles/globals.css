@@ -217,6 +217,25 @@ html.lenis body {
 .heading-halo {
   background: radial-gradient(ellipse 80% 75% at 50% 55%, var(--halo) 0%, var(--halo) 35%, transparent 80%);
 }
+/* Light mode: the gradient above is still partly visible where its box ends,
+   which shows as straight edges on the light scenery. Fade it to nothing over
+   the margin around the text (the box's inset), so it has no visible edge.
+   --fx/--fy match the -inset-x/-inset-y used in SectionHeading.jsx. */
+:root[data-theme='light'] .heading-halo {
+  --fx: 1rem;
+  --fy: 2rem;
+  mask-image:
+    linear-gradient(to right, transparent, #000 var(--fx), #000 calc(100% - var(--fx)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--fy), #000 calc(100% - var(--fy)), transparent);
+  mask-composite: intersect;
+}
+@media (width >= 48rem) {
+  :root[data-theme='light'] .heading-halo {
+    --fx: 4rem;
+    --fy: 2.5rem;
+  }
+}
+:root[data-theme='dark'] .heading-halo { display: none; }
 .hero-halo {
   background: radial-gradient(ellipse 70% 55% at 32% 66%, var(--halo) 0%, transparent 72%);
 }
