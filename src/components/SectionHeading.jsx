@@ -13,8 +13,8 @@ export default function SectionHeading({ index, kicker, title, intro, align = 'l
         <span className="h-1 w-1 rounded-full bg-accent" />
         {kicker}
       </p>
-      <h2 className="hero-text mt-4 font-display text-4xl leading-tight font-medium tracking-tight text-ink md:text-5xl">{title}</h2>
-      {intro && <p className="hero-text mt-4 text-base leading-relaxed font-medium text-ink-soft md:text-lg">{intro}</p>}
+      <h2 className="hero-text heading-ink mt-4 font-display text-4xl leading-tight font-medium tracking-tight text-ink md:text-5xl">{title}</h2>
+      {intro && <p className="hero-text heading-ink mt-4 text-base leading-relaxed font-medium text-ink-soft md:text-lg">{intro}</p>}
     </Reveal>
   );
 }

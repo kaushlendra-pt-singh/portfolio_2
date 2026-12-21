@@ -236,6 +236,21 @@ html.lenis body {
   }
 }
 :root[data-theme='dark'] .heading-halo { display: none; }
+/* Light mode: the background glow is off too; the title and intro carry their
+   own contrast through .heading-ink below. Delete this line to bring it back. */
+:root[data-theme='light'] .heading-halo { display: none; }
+
+/* Light mode: a tight cream outline that hugs each letter (stacked shadows:
+   the 1–3px layers form the outline, the wider ones soften it into the scene),
+   so the heading reads on any part of the scenery without a background box. */
+:root[data-theme='light'] .heading-ink {
+  text-shadow:
+    0 0 1px rgba(255, 249, 240, 1),
+    0 0 2px rgba(255, 249, 240, 1),
+    0 0 3px rgba(255, 247, 236, 0.95),
+    0 0 8px rgba(255, 243, 228, 0.85),
+    0 0 20px rgba(255, 238, 215, 0.8);
+}
 .hero-halo {
   background: radial-gradient(ellipse 70% 55% at 32% 66%, var(--halo) 0%, transparent 72%);
 }
