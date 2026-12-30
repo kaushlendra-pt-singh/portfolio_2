@@ -25,7 +25,7 @@ export const profile = {
   ],
 
   email: 'kaushlendrapratapsingh631@gmail.com',
-  resume: '/docs/Kaushlendra_Pratap_Singh_Resume.pdf',
+  resume: '/docs/Kaushlendra_Software_Engineer.pdf',
 
   // `icon` must be a short name known to src/components/BrandIcon.jsx (ALIAS / EXTRA)
   socials: [

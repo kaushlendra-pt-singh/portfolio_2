@@ -73,6 +73,6 @@ export const projects = [
     ],
     stack: ['React (Vite)', 'Tailwind CSS', 'Framer Motion', 'Node.js', 'Express', 'MongoDB Atlas', 'JWT'],
     repo: 'https://github.com/kaushlendra-pt-singh/My-Projects/tree/main/Campus_Engage/',
-    live: { status: 'soon' },
+    live: { status: 'live', url: 'https://campusengage.netlify.app/' },
   },
 ];
